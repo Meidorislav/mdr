@@ -1,8 +1,9 @@
 # mdr — Personal Portfolio
 
-A bilingual portfolio for Vladislav Bakin, covering projects, experience, and skills.
+A bilingual software engineering portfolio covering projects, work experience,
+education, and skills. English and Russian CVs are available on the contact page.
 
-You can see it in action here: [meidori.tech](https://meidori.tech)
+The production site is hosted at [meidori.tech](https://meidori.tech).
 
 ## Deployment
 

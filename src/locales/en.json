@@ -46,8 +46,8 @@
     },
     "notes": {
       "wip": "In progress",
-      "firstPlace": "Team lead · 1st place at the Xsolla School hackathon",
-      "secondPlace": "Team lead · 2nd place at the Xsolla School hackathon"
+      "firstPlace": "Team lead and backend developer · 1st place at the Xsolla School hackathon",
+      "secondPlace": "Team lead and backend developer · 2nd place at the Xsolla School hackathon"
     }
   },
   "bio": {
@@ -57,7 +57,7 @@
     "title": "Experience",
     "avangard": {
       "company": "Avangard",
-      "position": "Software Engineer",
+      "position": "Software Engineer · Go backend",
       "date": "Jun 2026 – present",
       "description": "University placement. Designed a five-service architecture and led a two-engineer team."
     },

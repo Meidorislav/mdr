@@ -34,18 +34,9 @@
   gap: 2px 12px;
 }
 
-.entry h4 {
-  font-size: inherit;
-  font-weight: 550;
-}
-
-.entry p, .date {
+.date {
   color: var(--muted);
   font-size: 0.86rem;
-}
-
-.entry p {
-  margin-top: 3px;
 }
 
 .skillList {

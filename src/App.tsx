@@ -2,16 +2,19 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Bio from './components/About/Bio';
 import Education from './components/About/Education';
-import Experience from './components/About/Experience';
 import Contact from './components/Contact/Contact';
+import Experience from './components/Experience/Experience';
 import Header from './components/Header/Header';
 import Projects from './components/Projects/Projects';
 import Skills from './components/Skills/Skills';
 import { usePageTransition } from './hooks/usePageTransition';
 import styles from './App.module.css';
 
+const experiencePath = '/experience';
+
 const sections = [
   { key: 'projects', path: '/work' },
+  { key: 'experience', path: experiencePath },
   { key: 'bio', path: '/about' },
   { key: 'contact', path: '/contact' },
 ] as const;
@@ -19,7 +22,7 @@ const sections = [
 const legacyLinks = new Map([
   ['#projects', '/work'],
   ['#bio', '/about'],
-  ['#experience', '/about#experience'],
+  ['#experience', experiencePath],
   ['#education', '/about#education'],
   ['#skills', '/about#skills'],
   ['#contact', '/contact'],
@@ -27,8 +30,10 @@ const legacyLinks = new Map([
 ]);
 
 const normalizeLocation = (location: URL) => {
-  if (location.pathname !== '/') return location;
-  const destination = legacyLinks.get(location.hash);
+  const pathname = location.pathname.replace(/\/$/, '');
+  const destination = pathname === '/about' && location.hash === '#experience'
+    ? experiencePath
+    : !pathname ? legacyLinks.get(location.hash) : undefined;
   if (!destination) return location;
 
   const url = new URL(destination, location.origin);
@@ -100,11 +105,21 @@ const App = () => {
             <div data-reveal="details"><Projects /></div>
           </div>
         )}
+        {section === 'experience' && (
+          <div className={styles.work}>
+            <h1 className={styles.workTitle} data-reveal>{t('experience.title')}</h1>
+            <div data-reveal="details"><Experience /></div>
+          </div>
+        )}
         {section === 'bio' && (
           <div className={styles.about}>
             <h1 className={styles.aboutTitle} data-reveal>{t('navigation.bio')}</h1>
-            <div data-reveal="details"><Bio /></div>
-            <Experience />
+            <div data-reveal="details">
+              <Bio />
+              <a className={styles.aboutExperienceLink} href={experiencePath} data-page-link>
+                <span>{t('experience.title')}</span> <span aria-hidden="true">→</span>
+              </a>
+            </div>
             <Education />
             <Skills />
           </div>

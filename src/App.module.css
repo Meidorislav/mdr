@@ -11,6 +11,7 @@
 }
 
 .page[data-page='projects'],
+.page[data-page='experience'],
 .page[data-page='contact'] {
   --foreground: var(--ink);
   --muted: var(--ink-muted);
@@ -21,12 +22,15 @@
   --surface: var(--lavender);
 }
 
+.page[data-page='experience'],
 .page[data-page='contact'] {
   --surface: var(--paper);
   --divider: #ccc2ba;
 }
 
 .landing {
+  --landing-padding: clamp(28px, 5vh, 48px);
+
   width: min(100% - 2 * var(--gutter), var(--page-max));
   min-height: calc(100svh - var(--header-height));
   display: grid;
@@ -35,7 +39,7 @@
   align-content: center;
   gap: clamp(32px, 7vw, 112px);
   margin-inline: auto;
-  padding-block: 48px calc(48px + var(--header-height));
+  padding-block: var(--landing-padding) calc(var(--landing-padding) + var(--header-height));
 }
 
 .intro {
@@ -62,13 +66,13 @@
 }
 
 .navLink {
-  --menu-line-height: 1.21;
+  --menu-line-height: 1.14;
 
   position: relative;
   display: inline-grid;
   align-items: baseline;
   max-width: 100%;
-  font-size: clamp(3rem, 7.8vw, 8.5rem);
+  font-size: clamp(3rem, min(7.6vw, 13.2svh), 8.5rem);
   font-weight: 400;
   line-height: var(--menu-line-height);
   letter-spacing: -0.025em;
@@ -153,6 +157,26 @@
   grid-template-columns: minmax(0, 720px);
 }
 
+.aboutExperienceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+
+.aboutExperienceLink > span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.aboutExperienceLink:hover {
+  color: var(--foreground);
+}
+
 @media (max-width: 820px) {
   .page {
     --interior-gutter: var(--gutter);
@@ -171,7 +195,7 @@
   }
 
   .navLink {
-    --menu-line-height: 1.28;
+    --menu-line-height: 1.2;
 
     font-size: clamp(2rem, 11vw, 5.25rem);
   }
@@ -209,6 +233,9 @@
     --reveal-delay: 540ms;
   }
 
+  .heroNav li:nth-child(4) {
+    --reveal-delay: 615ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

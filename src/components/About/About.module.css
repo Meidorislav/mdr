@@ -1,72 +1,46 @@
-.container {
-  color: var(--text-color);
+.lead {
+  max-width: 29ch;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.8vw, 2.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
-.title {
-  margin-bottom: 15px;
+.group {
+  border-top: 1px solid var(--divider);
+  padding-top: 18px;
+  scroll-margin-top: 24px;
 }
 
-.heading {
-  color: var(--keyword-color);
-  font-weight: bold;
+.label {
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 13px;
 }
 
-.accent {
-  color: var(--accent-color);
+.entries {
+  display: grid;
+  gap: 11px;
+  font-size: 0.94rem;
 }
 
-.path {
-  color: var(--path-color);
-}
-
-.keyword {
-  color: var(--keyword-color);
-}
-
-.user {
-  color: var(--user-color);
+.entryHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
 }
 
 .date {
-  color: var(--date-color);
-  font-size: 0.85rem;
+  color: var(--muted);
+  font-size: 0.86rem;
 }
 
-.position {
-  color: var(--path-color);
+.skillList {
+  display: grid;
+  gap: 4px;
   font-size: 0.9rem;
-  font-weight: bold;
-}
-
-.company {
-  color: var(--accent-color);
-  font-weight: bold;
-}
-
-.section {
-  margin-bottom: 20px;
-}
-
-.description {
-  margin-top: 5px;
-  padding-left: 15px;
-  border-left: 2px solid var(--keyword-color);
-  line-height: 1.6;
-}
-
-.bioText {
-  line-height: 1.6;
-  word-break: normal;
-  overflow-wrap: break-word;
-}
-
-@media (max-width: 600px) {
-  .description {
-    padding-left: 12px;
-    line-height: 1.5;
-  }
-
-  .bioText {
-    line-height: 1.5;
-  }
 }

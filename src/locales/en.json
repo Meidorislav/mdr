@@ -1,60 +1,97 @@
 {
-  "header": {
+  "profile": {
+    "name": "Vladislav Bakin",
+    "role": "Software Engineer",
+    "pageTitle": "Vladislav Bakin — Software Engineer"
+  },
+  "navigation": {
     "home": "Home",
-    "bio": "Bio",
-    "experience": "Experience",
+    "skip": "Skip to content",
+    "label": "Portfolio sections",
     "projects": "Projects",
-    "education": "Education",
-    "skills": "Skills",
+    "bio": "About",
     "contact": "Contact",
-    "cv": "CV"
-  },
-  "welcome": {
-    "title": "Welcome to Meidori Portfolio v1.0.0 (LTS 2026)",
-    "user": "User: Vladislav Bakin",
-    "support": "Support",
-    "documentation": "Documentation",
-    "last_login": "Last login"
-  },
-  "bio": {
-    "title": "# ABOUT ME",
-    "text": "I'm a <accent>3rd-year student at PNRPU</accent>, majoring in Informatics and Computer Science.\nDeeply passionate about <path>Go Backend Development</path> and a dedicated <keyword>Arch Linux</keyword> user (main OS).\nCurrently actively looking for an <accent>Internship as Go Backend Developer</accent>.\nI focus on high-performance systems and clean architecture, with a goal to build robust infrastructures within the <user>Fintech</user> industry.\nHackathon participant, team leader, and advocate for open-source software."
-  },
-  "experience": {
-    "title": "# EXPERIENCE",
-    "company": "LLC \"Information Service Center\"",
-    "position": "SQL Developer",
-    "date": "May 2026 - July 2026",
-    "description": "Specialized in <accent>database optimization</accent>, complex SQL queries, and efficient data management. Worked with <path>Microsoft SQL Server</path> and relational database design."
+    "cv": "CV",
+    "language": "Site language"
   },
   "projects": {
-    "purr-case": "Cat-themed loot case marketplace. Xsolla payments integration.",
-    "storefront-sales": "E-commerce solution with dynamic pricing and product recommendations.",
-    "who-among-you": "Real-time multiplayer party game with WebSockets. Cozy vibes & interactive rounds.",
-    "mdr-portfolio": "Linux-inspired terminal portfolio with sequenced animations."  
+    "isc": {
+      "name": "ISC Knowledge Base",
+      "description": "Capstone project on semantic search for internal Markdown docs using FastAPI and pgvector."
+    },
+    "pos": {
+      "name": "POS Terminal Emulator",
+      "description": "Go emulator with a SQLite payment queue, Kafka events and payment replay."
+    },
+    "c4": {
+      "name": "C4 Forge",
+      "description": "Go backend for C4 modeling with validation, atomic edits and PostgreSQL persistence."
+    },
+    "mem": {
+      "name": "mem",
+      "description": "CLI for recording terminal sessions and searching them with local embeddings and Ollama."
+    },
+    "who-among-you": {
+      "name": "WhoAmongYou",
+      "description": "Real-time party game with WebSocket rooms, voting and rounds."
+    },
+    "storefront": {
+      "name": "Storefront & Sales",
+      "description": "E-commerce platform with a product dashboard, recommendations and filtered search."
+    },
+    "purr-case": {
+      "name": "PurrCase",
+      "description": "Cat-themed loot box marketplace with Xsolla payments."
+    },
+    "notes": {
+      "wip": "In progress",
+      "firstPlace": "Team lead · 1st place at the Xsolla School hackathon",
+      "secondPlace": "Team lead · 2nd place at the Xsolla School hackathon"
+    }
+  },
+  "bio": {
+    "text": "I work on backends, service architecture and data."
+  },
+  "experience": {
+    "title": "Experience",
+    "avangard": {
+      "company": "Avangard",
+      "position": "Software Engineer",
+      "date": "Jun 2026 – present",
+      "description": "University placement. Designed a five-service architecture and led a two-engineer team."
+    },
+    "isc": {
+      "company": "Information Service Center",
+      "position": "SQL Developer",
+      "date": "May – Jul 2026",
+      "description": "University placement. Investigated T-SQL issues and built reports from SQL Server data."
+    }
   },
   "education": {
-    "title": "# ACADEMIC_PATH",
-    "pnrpu-title": "Perm National Research Polytechnic University (PNRPU)",
-    "pnrpu-majoring": "B.S. in Informatics and Computer Science",
-    "pnrpu-period": "September 2023 - June 2027 (Expected)",
-    "prr-title": "Professional Retraining Program in Data Mining and Machine Learning (PNRPU)",
-    "prr-majoring": "Qualification: Data Mining and Machine Learning Implementation Specialist",
-    "prr-period": "October 2024 - June 2025",
-    "xsolla-school-title": "Xsolla School",
-    "xsolla-school-majoring": "Software Engineering",
-    "xsolla-school-period": "February 2026 - May 2026"
+    "title": "Education",
+    "pnrpu": {
+      "name": "PNRPU · BSc in Informatics and Computer Engineering",
+      "date": "2023–2027"
+    },
+    "prr": {
+      "name": "PNRPU · Data Mining and Machine Learning retraining",
+      "date": "2024–2025"
+    },
+    "xsolla": {
+      "name": "Xsolla School · Software Engineering",
+      "date": "Feb – May 2026"
+    }
   },
   "skills": {
-    "tip": "Use controls to view different categories"
+    "title": "Skills",
+    "spoken": "English (B2), Russian (native)"
   },
   "contacts": {
-    "location": "Location:",
-    "perm": "Perm, Russia"
-  },
-  "footer": {
-    "rights": "All rights reserved.",
-    "cv_en": "Download CV (EN)",
-    "cv_ru": "Download CV (RU)"
+    "perm": "Perm, Russia",
+    "socials": "Social profiles",
+    "cv": {
+      "en": "CV in English",
+      "ru": "CV in Russian"
+    }
   }
 }

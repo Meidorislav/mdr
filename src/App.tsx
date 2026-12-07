@@ -1,57 +1,129 @@
-import { Fragment } from 'react';
-import TerminalWindow from './components/TerminalWindow/TerminalWindow';
-import TerminalSection from './components/TerminalSection/TerminalSection';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import Bio from './components/About/Bio';
+import Education from './components/About/Education';
+import Experience from './components/About/Experience';
+import Contact from './components/Contact/Contact';
 import Header from './components/Header/Header';
-import Footer from './components/Footer/Footer';
+import Projects from './components/Projects/Projects';
+import Skills from './components/Skills/Skills';
 import styles from './App.module.css';
-import { portfolioWindows } from './data/portfolioWindows';
+
+const sections = [
+  { key: 'projects', path: '/work' },
+  { key: 'bio', path: '/about' },
+  { key: 'contact', path: '/contact' },
+] as const;
+
+const legacyLinks = new Map([
+  ['#projects', '/work'],
+  ['#bio', '/about'],
+  ['#experience', '/about#experience'],
+  ['#education', '/about#education'],
+  ['#skills', '/about#skills'],
+  ['#contact', '/contact'],
+  ['#cv', '/contact#cv'],
+]);
+
+const getLegacyDestination = () => {
+  if (window.location.pathname !== '/') return;
+  const destination = legacyLinks.get(window.location.hash);
+  if (!destination) return;
+
+  const url = new URL(destination, window.location.origin);
+  url.search = window.location.search;
+  return url;
+};
+
+const initialDestination = getLegacyDestination();
+if (initialDestination) window.history.replaceState(window.history.state, '', initialDestination);
+
+const pathname = window.location.pathname.replace(/\/$/, '');
+const section = sections.find(({ path }) => path === pathname)?.key;
 
 const App = () => {
-  const user = "meidorislav";
-  const host = "portfolio";
+  const { t, i18n } = useTranslation();
+  const language = i18n.resolvedLanguage ?? 'en';
+  const pageTitle = section
+    ? `${t(`navigation.${section}`)} · ${t('profile.name')}`
+    : t('profile.pageTitle');
 
-  const getSectionId = (titleSuffix: string) => {
-    if (titleSuffix === '~') return 'home';
-    return titleSuffix.replace('~/', '');
-  };
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = pageTitle;
+  }, [language, pageTitle]);
+
+  useEffect(() => {
+    if (section) return;
+
+    const handleLegacyLink = () => {
+      const destination = getLegacyDestination();
+      if (destination) window.location.replace(destination);
+    };
+
+    window.addEventListener('hashchange', handleLegacyLink);
+    return () => window.removeEventListener('hashchange', handleLegacyLink);
+  }, []);
+
+  useEffect(() => {
+    const fragment = window.location.hash;
+    if (!fragment) return;
+
+    let active = true;
+    void document.fonts.ready.then(() => {
+      if (active && window.location.hash === fragment) {
+        document.getElementById(fragment.slice(1))?.scrollIntoView({ behavior: 'instant' });
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
-    <div className={styles.page}>
-      <Header />
-      {portfolioWindows.map((windowConfig) => (
-        <div 
-          key={windowConfig.titleSuffix} 
-          id={getSectionId(windowConfig.titleSuffix)}
-          className={styles.sectionWrapper}
-        >
-          <TerminalWindow title={`${user}@${host}: ${windowConfig.titleSuffix}`}>
-            {windowConfig.blocks.map((block, index) => {
-              if (block.kind === 'content') {
-                return (
-                  <Fragment key={`${windowConfig.titleSuffix}-content-${index}`}>
-                    {block.element}
-                  </Fragment>
-                );
-              }
-
-              return (
-                <TerminalSection
-                  key={`${windowConfig.titleSuffix}-terminal-${index}`}
-                  animateCommand={block.animateCommand}
-                  command={block.command}
-                  host={host}
-                  isPromptOnly={block.promptOnly}
-                  path={block.path}
-                  user={user}
-                >
-                  {block.element}
-                </TerminalSection>
-              );
-            })}
-          </TerminalWindow>
-        </div>
-      ))}
-      <Footer />
+    <div className={styles.page} data-page={section ?? 'home'}>
+      <a className="skip-link" href="#main">{t('navigation.skip')}</a>
+      <Header showHome={Boolean(section)} />
+      <main id="main" tabIndex={-1}>
+        {!section && (
+          <div className={styles.landing}>
+            <div className={styles.intro}>
+              <h1 className={styles.name}>{t('profile.name')}</h1>
+              <p className={styles.role}>{t('profile.role')}</p>
+              <p className={styles.location}>{t('contacts.perm')}</p>
+            </div>
+            <nav aria-label={t('navigation.label')} className={styles.heroNav}>
+              <ul>
+                {sections.map(({ key, path }) => (
+                  <li key={key}>
+                    <a className={styles.navLink} href={path}>
+                      <span className={styles.navRegular}>{t(`navigation.${key}`)}</span>
+                      <span className={styles.navItalic} aria-hidden="true">{t(`navigation.${key}`)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        )}
+        {section === 'projects' && (
+          <div className={styles.work}>
+            <h1 className={styles.workTitle}>{t('navigation.projects')}</h1>
+            <Projects />
+          </div>
+        )}
+        {section === 'bio' && (
+          <div className={styles.about}>
+            <h1 className={styles.aboutTitle}>{t('navigation.bio')}</h1>
+            <Bio />
+            <Experience />
+            <Education />
+            <Skills />
+          </div>
+        )}
+        {section === 'contact' && <Contact />}
+      </main>
     </div>
   );
 };

@@ -1,42 +1,27 @@
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import styles from './About.module.css';
+
+const jobs = ['avangard', 'isc'] as const;
 
 const Experience = () => {
   const { t } = useTranslation();
 
   return (
-    <div className={styles.container}>
-      <div className={styles.title}>
-        <span className={styles.heading}>{t('experience.title')}</span>
-      </div>
-
-      <div className={styles.section}>
-        <div className={styles.company}>
-          {t('experience.company')}
-        </div>
-
-        <div className={styles.position}>
-          {t('experience.position')}
-        </div>
-
-        <div className={styles.date}>
-          {t('experience.date')}
-        </div>
-
-        <p className={styles.description}>
-          <Trans 
-            i18nKey="experience.description"
-            components={{
-              accent: <span className={styles.accent} />,
-              path: <span className={styles.path} />
-            }}
-          />
-        </p>
-      </div>
-    </div>
+    <section id="experience" className={styles.group} aria-labelledby="experience-title">
+      <h3 id="experience-title" className={styles.label}>{t('experience.title')}</h3>
+      <ul className={styles.entries}>
+        {jobs.map((job) => (
+          <li key={job} className={styles.entry}>
+            <div className={styles.entryHeading}>
+              <h4>{t(`experience.${job}.position`)} · {t(`experience.${job}.company`)}</h4>
+              <span className={styles.date}>{t(`experience.${job}.date`)}</span>
+            </div>
+            <p>{t(`experience.${job}.description`)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 };
-
-Experience.isTerminalSection = true;
 
 export default Experience;

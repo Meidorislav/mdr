@@ -19,9 +19,9 @@ const Contact = () => {
 
   return (
     <div className={styles.contact}>
-      <h1>{t('navigation.contact')}</h1>
-      <a className={styles.email} href={`mailto:${email}`}>{email}</a>
-      <div className={styles.links}>
+      <h1 data-reveal>{t('navigation.contact')}</h1>
+      <a className={styles.email} data-reveal="details" href={`mailto:${email}`}>{email}</a>
+      <div className={styles.links} data-reveal="details">
         <ul className={styles.socials} aria-label={t('contacts.socials')}>
           {socials.map(({ name, href }) => (
             <li key={name}>

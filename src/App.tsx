@@ -7,6 +7,7 @@ import Contact from './components/Contact/Contact';
 import Header from './components/Header/Header';
 import Projects from './components/Projects/Projects';
 import Skills from './components/Skills/Skills';
+import { usePageTransition } from './hooks/usePageTransition';
 import styles from './App.module.css';
 
 const sections = [
@@ -44,6 +45,8 @@ const section = sections.find(({ path }) => path === pathname)?.key;
 const App = () => {
   const { t, i18n } = useTranslation();
   const language = i18n.resolvedLanguage ?? 'en';
+  const tone = section === 'bio' ? 'light' : 'dark';
+  const { curtainRef, handlePageClick } = usePageTransition(tone);
   const pageTitle = section
     ? `${t(`navigation.${section}`)} · ${t('profile.name')}`
     : t('profile.pageTitle');
@@ -82,13 +85,14 @@ const App = () => {
   }, []);
 
   return (
-    <div className={styles.page} data-page={section ?? 'home'}>
+    <div className={styles.page} data-page={section ?? 'home'} onClick={handlePageClick}>
       <a className="skip-link" href="#main">{t('navigation.skip')}</a>
       <Header showHome={Boolean(section)} />
+      <div ref={curtainRef} className={styles.curtain} data-tone={tone} aria-hidden="true" />
       <main id="main" tabIndex={-1}>
         {!section && (
           <div className={styles.landing}>
-            <div className={styles.intro}>
+            <div className={styles.intro} data-reveal="details">
               <h1 className={styles.name}>{t('profile.name')}</h1>
               <p className={styles.role}>{t('profile.role')}</p>
               <p className={styles.location}>{t('contacts.perm')}</p>
@@ -96,8 +100,8 @@ const App = () => {
             <nav aria-label={t('navigation.label')} className={styles.heroNav}>
               <ul>
                 {sections.map(({ key, path }) => (
-                  <li key={key}>
-                    <a className={styles.navLink} href={path}>
+                  <li key={key} data-reveal>
+                    <a className={styles.navLink} href={path} data-page-link>
                       <span className={styles.navRegular}>{t(`navigation.${key}`)}</span>
                       <span className={styles.navItalic} aria-hidden="true">{t(`navigation.${key}`)}</span>
                     </a>
@@ -109,14 +113,14 @@ const App = () => {
         )}
         {section === 'projects' && (
           <div className={styles.work}>
-            <h1 className={styles.workTitle}>{t('navigation.projects')}</h1>
-            <Projects />
+            <h1 className={styles.workTitle} data-reveal>{t('navigation.projects')}</h1>
+            <div data-reveal="details"><Projects /></div>
           </div>
         )}
         {section === 'bio' && (
           <div className={styles.about}>
-            <h1 className={styles.aboutTitle}>{t('navigation.bio')}</h1>
-            <Bio />
+            <h1 className={styles.aboutTitle} data-reveal>{t('navigation.bio')}</h1>
+            <div data-reveal="details"><Bio /></div>
             <Experience />
             <Education />
             <Skills />

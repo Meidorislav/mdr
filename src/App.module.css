@@ -62,12 +62,15 @@
 }
 
 .navLink {
+  --menu-line-height: 1.21;
+
   position: relative;
   display: inline-grid;
+  align-items: baseline;
   max-width: 100%;
   font-size: clamp(3rem, 7.8vw, 8.5rem);
   font-weight: 400;
-  line-height: 1.21;
+  line-height: var(--menu-line-height);
   letter-spacing: -0.025em;
   text-transform: uppercase;
 }
@@ -82,29 +85,25 @@
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .navRegular, .navItalic {
   grid-area: 1 / 1;
-  transition:
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 240ms ease,
-    clip-path 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 170ms ease-out;
 }
 
 .navRegular {
   font-family: var(--display);
-  clip-path: inset(-20% -10% -20% -10%);
 }
 
 .navItalic {
   color: var(--accent);
   font-family: var(--italic);
+  font-size: 1.08em;
   font-style: italic;
+  line-height: calc(var(--menu-line-height) / 1.08);
   opacity: 0;
-  clip-path: inset(100% -10% -20% -10%);
-  transform: translateY(0.26em);
 }
 
 .navLink:is(:hover, :focus-visible)::before {
@@ -113,14 +112,10 @@
 
 .navLink:is(:hover, :focus-visible) .navRegular {
   opacity: 0;
-  clip-path: inset(-20% -10% 100% -10%);
-  transform: translateY(-0.2em);
 }
 
 .navLink:is(:hover, :focus-visible) .navItalic {
   opacity: 1;
-  clip-path: inset(-20% -10% -20% -10%);
-  transform: translateY(-0.025em);
 }
 
 .work, .about {
@@ -176,8 +171,55 @@
   }
 
   .navLink {
+    --menu-line-height: 1.28;
+
     font-size: clamp(2rem, 11vw, 5.25rem);
-    line-height: 1.28;
+  }
+}
+
+.curtain {
+  --curtain-offset: -100%;
+
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--night);
+}
+
+.curtain[data-tone='light'] {
+  --curtain-offset: 100%;
+
+  background: var(--lavender);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .curtain {
+    animation: uncover-page 580ms cubic-bezier(0.65, 0, 0.25, 1) both;
+  }
+
+  .curtain[data-leaving] {
+    visibility: visible;
+    animation: none;
+  }
+
+  .page [data-reveal] {
+    animation: reveal-content 500ms cubic-bezier(0.22, 1, 0.36, 1)
+      var(--reveal-delay, 390ms) both;
+  }
+
+  .page [data-reveal='details'],
+  .heroNav li:nth-child(2) {
+    --reveal-delay: 465ms;
+  }
+
+  .heroNav li:nth-child(3) {
+    --reveal-delay: 540ms;
+  }
+
+  .curtain[data-leaving] ~ main [data-reveal] {
+    animation: none;
   }
 }
 
@@ -185,9 +227,30 @@
   .navRegular, .navItalic, .navLink::before {
     transition: none;
   }
+}
 
-  .navLink .navItalic,
-  .navLink:is(:hover, :focus-visible) :is(.navRegular, .navItalic) {
+@keyframes uncover-page {
+  from {
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  to {
+    visibility: hidden;
+    transform: translateY(var(--curtain-offset));
+  }
+}
+
+@keyframes reveal-content {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(0.65rem);
+  }
+
+  to {
+    opacity: 1;
+    filter: none;
     transform: none;
   }
 }

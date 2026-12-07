@@ -43,8 +43,8 @@
 }
 
 .resumes {
-  border-top: 1px solid var(--divider);
-  padding-top: 5px;
+  gap: 8px;
+  padding-top: 8px;
   scroll-margin-block: 28px;
 }
 
@@ -56,7 +56,22 @@
   font-size: 0.88rem;
 }
 
-.links a:hover {
+.resumes a {
+  gap: 8px;
+  padding-inline: 14px;
+  border: 1px solid #a48acb;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.resumes a:is(:hover, :focus-visible) {
+  background: var(--night);
+  color: var(--on-night);
+}
+
+.socials a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }

@@ -12,13 +12,13 @@ const Header = ({ showHome }: { showHome: boolean }) => {
   return (
     <header className={styles.header}>
       {showHome && (
-        <a className={styles.home} href="/">
+        <a className={styles.home} href="/" data-page-link>
           <span className={styles.homeArrow} aria-hidden="true">←</span> {t('navigation.home')}
         </a>
       )}
       <div className={styles.actions}>
         {!showHome && (
-          <a className={styles.cv} href="/contact#cv">{t('navigation.cv')}</a>
+          <a className={styles.cv} href="/contact#cv" data-page-link>{t('navigation.cv')}</a>
         )}
         <div role="group" aria-label={t('navigation.language')} className={styles.languages}>
           {languages.map(({ code, name }) => (

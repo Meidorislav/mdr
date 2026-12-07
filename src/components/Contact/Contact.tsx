@@ -35,7 +35,8 @@ const Contact = () => {
           {resumes.map(({ language, href }) => (
             <li key={language}>
               <a href={href} target="_blank" rel="noreferrer">
-                {t(`contacts.cv.${language}`)} <span aria-hidden="true">↗</span>
+                <span className={styles.resumeLabel}>{t(`contacts.cv.${language}`)}</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </li>
           ))}

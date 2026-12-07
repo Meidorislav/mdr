@@ -26,27 +26,22 @@ const legacyLinks = new Map([
   ['#cv', '/contact#cv'],
 ]);
 
-const getLegacyDestination = () => {
-  if (window.location.pathname !== '/') return;
-  const destination = legacyLinks.get(window.location.hash);
-  if (!destination) return;
+const normalizeLocation = (location: URL) => {
+  if (location.pathname !== '/') return location;
+  const destination = legacyLinks.get(location.hash);
+  if (!destination) return location;
 
-  const url = new URL(destination, window.location.origin);
-  url.search = window.location.search;
+  const url = new URL(destination, location.origin);
+  url.search = location.search;
   return url;
 };
-
-const initialDestination = getLegacyDestination();
-if (initialDestination) window.history.replaceState(window.history.state, '', initialDestination);
-
-const pathname = window.location.pathname.replace(/\/$/, '');
-const section = sections.find(({ path }) => path === pathname)?.key;
 
 const App = () => {
   const { t, i18n } = useTranslation();
   const language = i18n.resolvedLanguage ?? 'en';
-  const tone = section === 'bio' ? 'light' : 'dark';
-  const { curtainRef, handlePageClick } = usePageTransition(tone);
+  const { location, curtainRef, handlePageClick } = usePageTransition(normalizeLocation);
+  const pathname = location.pathname.replace(/\/$/, '');
+  const section = sections.find(({ path }) => path === pathname)?.key;
   const pageTitle = section
     ? `${t(`navigation.${section}`)} · ${t('profile.name')}`
     : t('profile.pageTitle');
@@ -55,18 +50,6 @@ const App = () => {
     document.documentElement.lang = language;
     document.title = pageTitle;
   }, [language, pageTitle]);
-
-  useEffect(() => {
-    if (section) return;
-
-    const handleLegacyLink = () => {
-      const destination = getLegacyDestination();
-      if (destination) window.location.replace(destination);
-    };
-
-    window.addEventListener('hashchange', handleLegacyLink);
-    return () => window.removeEventListener('hashchange', handleLegacyLink);
-  }, []);
 
   useEffect(() => {
     const fragment = window.location.hash;
@@ -88,8 +71,8 @@ const App = () => {
     <div className={styles.page} data-page={section ?? 'home'} onClick={handlePageClick}>
       <a className="skip-link" href="#main">{t('navigation.skip')}</a>
       <Header showHome={Boolean(section)} />
-      <div ref={curtainRef} className={styles.curtain} data-tone={tone} aria-hidden="true" />
-      <main id="main" tabIndex={-1}>
+      <div ref={curtainRef} className={styles.curtain} data-tone="dark" aria-hidden="true" />
+      <main key={pathname} id="main" tabIndex={-1}>
         {!section && (
           <div className={styles.landing}>
             <div className={styles.intro} data-reveal="details">

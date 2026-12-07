@@ -43,7 +43,6 @@
 }
 
 .resumes {
-  gap: 8px;
   padding-top: 8px;
   scroll-margin-block: 28px;
 }
@@ -58,17 +57,23 @@
 
 .resumes a {
   gap: 8px;
-  padding-inline: 14px;
-  border: 1px solid #a48acb;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--ink);
-  font-weight: 600;
+  color: #593582;
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+
+.resumeLabel {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
 }
 
 .resumes a:is(:hover, :focus-visible) {
-  background: var(--night);
-  color: var(--on-night);
+  color: var(--ink);
+}
+
+.resumes a:is(:hover, :focus-visible) .resumeLabel {
+  text-decoration-thickness: 2px;
 }
 
 .socials a:hover {
